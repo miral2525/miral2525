@@ -340,9 +340,29 @@ def score(r):
     return (s, r["pushedAt"])
 
 
+def pinned_names():
+    """Repos listed in featured.txt (one per line) always come first, in order.
+    A line can be the exact repo name or a word that appears in its name."""
+    path = os.path.join(ROOT, "featured.txt")
+    if not os.path.exists(path):
+        return []
+    return [l.strip() for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
+
+
 def featured_table(repos, n=6):
-    picks = sorted([r for r in repos if not r["isPrivate"] and r["name"].lower() != USER.lower()],
-                   key=score, reverse=True)[:n]
+    public = [r for r in repos if not r["isPrivate"] and r["name"].lower() != USER.lower()]
+    print("Public repos:", ", ".join(sorted(r["name"] for r in public)))
+    picks = []
+    for want in pinned_names():
+        w = want.lower()
+        hit = next((r for r in public if r["name"].lower() == w), None) or \
+              next((r for r in public if w in r["name"].lower().replace("_", "-")), None)
+        if hit and hit not in picks:
+            picks.append(hit)
+        elif not hit:
+            print(f"featured.txt: no public repo matches '{want}'")
+    rest = sorted([r for r in public if r not in picks], key=score, reverse=True)
+    picks = (picks + rest)[:max(n, len(picks))]
     if not picks:
         return "_Projects will appear here as soon as there are public repositories._"
     rows = ["| Project | Stack | What it does | Links |", "| :--- | :--- | :--- | :--- |"]

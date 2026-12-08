@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # "Run workflow" button in the Actions tab
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update-card.yml"]
+    paths: ["scripts/**", "featured.txt", ".github/workflows/update-card.yml"]
 
 permissions:
   contents: write
