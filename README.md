@@ -68,7 +68,14 @@
 <sub>Auto-picked from my public repos every day, backend & AI work first.</sub>
 
 <!-- PROJECTS:START -->
-_Projects will appear here after the first automatic update._
+| Project | Stack | What it does | Links |
+| :--- | :--- | :--- | :--- |
+| **ML-1** | `Jupyter Notebook` |  ML using scikit learn library in python and making scatterplot of data. | [Source](https://github.com/miral2525/ML-1) |
+| **https-github.com-miral2525-ML-1** | `Jupyter Notebook` | — | [Source](https://github.com/miral2525/https-github.com-miral2525-ML-1) |
+| **project11** | `JavaScript` | vcard project | [Source](https://github.com/miral2525/project11) |
+| **amazon-clone** | `HTML` | its my first frontend work using html5 and css and making amazon clone and nevbar . | [Source](https://github.com/miral2525/amazon-clone) |
+| **CRICK_HEROS_NRR** | `JavaScript` | — | [Source](https://github.com/miral2525/CRICK_HEROS_NRR) |
+| **CRICKHEROS_TASK_4** | `JavaScript` | — | [Source](https://github.com/miral2525/CRICKHEROS_TASK_4) |
 <!-- PROJECTS:END -->
 
 ---
